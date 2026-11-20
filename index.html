@@ -22,7 +22,10 @@
   <main id="main">
     <section class="hero hero--real-athlete" id="top" aria-label="Speed Academy athlete walks onto track, then points toward Get Started">
       <div class="hero-real-athlete__frame">
-        <picture>
+        <video class="hero-real-athlete__desktop-video" autoplay muted playsinline preload="metadata" width="1600" height="900" poster="assets/speed-academy-desktop-poster.png" aria-label="Speed Academy athlete animation in full-width stadium, playing once and holding the final pose">
+          <source src="assets/speed-academy-desktop-wide-once.mp4" type="video/mp4">
+        </video>
+        <picture class="hero-real-athlete__mobile-picture">
           <source media="(prefers-reduced-motion: reduce)" srcset="assets/speed-academy-hero-still.webp" type="image/webp">
           <img class="hero-real-athlete__image" src="assets/speed-academy-real-athlete-slow.gif" alt="Speed Academy athlete in blue uniform walks onto an aqua stadium track, then stops and points toward the Get Started button beneath the hero." width="553" height="462" fetchpriority="high" decoding="async">
         </picture>

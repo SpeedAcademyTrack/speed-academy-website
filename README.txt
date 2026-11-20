@@ -71,3 +71,5 @@ Mobile-banner update:
   the button and links to the athlete registration form.
 - At 701px and wider the existing desktop/tablet design is unchanged.
 - Stripe checkout and the existing registration form remain unchanged.
+
+Desktop full-width fix: the stadium hero now uses a wide no-loop MP4 made from the original athlete/SA animation; no empty blue margins. Mobile still uses original animated GIF and supplied mobile banner.

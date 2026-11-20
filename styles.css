@@ -410,3 +410,17 @@
   }
   .statement-mobile-tap:focus-visible { outline:3px solid #fff; outline-offset:1px; }
 }
+
+
+/* Desktop hero layout correction: full bleed, 16:9, original athlete + SA logo;
+   other sections and mobile graphics are left untouched. */
+.hero-real-athlete__desktop-video{display:block;width:100%;height:100%;object-fit:cover}
+@media(min-width:701px){
+  .hero.hero--real-athlete{background:#061724;width:100%;max-width:none;min-height:0;}
+  .hero-real-athlete__frame{width:100%;max-width:none;aspect-ratio:16 / 9;height:auto;}
+  .hero-real-athlete__mobile-picture{display:none!important}
+}
+@media(max-width:700px){
+  .hero-real-athlete__desktop-video{display:none!important}
+  .hero-real-athlete__mobile-picture{display:block!important}
+}
