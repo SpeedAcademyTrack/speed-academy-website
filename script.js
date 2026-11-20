@@ -1,5 +1,5 @@
 (() => {
-  const menuButton = document.querySelector('.sa-menu-toggle');
+  const menuButton = document.querySelector('.menu-button');
   const navigation = document.querySelector('#main-navigation');
   if (menuButton && navigation) {
     const closeMenu = () => {
@@ -17,138 +17,145 @@
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
     document.addEventListener('click', event => { if (!navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu(); });
   }
+  const heroAction = document.querySelector('#hero-action');
+  const walkingAthlete = heroAction?.querySelector('.hero-actor');
+  if (heroAction && walkingAthlete) {
+    // Finish in the pointing pose after the walking animation completes.
+    walkingAthlete.addEventListener('animationend', (event) => {
+      if (event.animationName === 'sa-walk-across') heroAction.classList.add('is-arrived');
+    });
+    // For browsers or system settings that disable animation, keep CTA available.
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (reducedMotion?.matches) heroAction.classList.add('is-arrived');
+    reducedMotion?.addEventListener?.('change', (event) => {
+      if (event.matches) heroAction.classList.add('is-arrived');
+    });
+  }
   const year = document.querySelector('#current-year');
   if (year) year.textContent = new Date().getFullYear();
 })();
 
 
-// Photo gallery: open full-size pictures or the supplied team video.
+// Registration inquiry and responsive gallery on the restored visual foundation.
 (() => {
-  const dialog = document.getElementById('gallery-lightbox');
-  const mediaContainer = document.getElementById('gallery-lightbox-media');
-  if (!dialog || !mediaContainer) return;
-  const closeButton = dialog.querySelector('.gallery-lightbox__close');
-  let lastTrigger;
-  function closeGallery() {
-    if (dialog.open) dialog.close();
-  }
-  document.querySelectorAll('.gallery-tile[data-gallery-type]').forEach(tile => {
-    tile.addEventListener('click', () => {
-      lastTrigger=tile;
-      mediaContainer.replaceChildren();
-      const source=tile.dataset.full;
-      if (tile.dataset.galleryType === 'video') {
-        const video=document.createElement('video');
-        video.src=source;
-        video.controls=true;
-        video.autoplay=true;
-        video.playsInline=true;
-        video.preload='metadata';
-        video.setAttribute('aria-label','Speed Academy athlete video');
-        mediaContainer.appendChild(video);
-        dialog.showModal();
-        video.play().catch(() => {});
-      } else {
-        const img=document.createElement('img');
-        img.src=source;
-        img.alt=tile.dataset.alt || 'Speed Academy gallery photo';
-        mediaContainer.appendChild(img);
-        dialog.showModal();
+  const dialog = document.querySelector('#sa-lightbox');
+  const media = document.querySelector('#sa-lightbox-media');
+  const close = document.querySelector('#sa-lightbox-close');
+  if(dialog && media) {
+    document.querySelectorAll('.sa-gallery__tile').forEach(tile => tile.addEventListener('click', () => {
+      media.replaceChildren();
+      if(tile.dataset.video){
+        const vid=document.createElement('video'); vid.controls=true; vid.playsInline=true; vid.preload='metadata'; vid.src=tile.dataset.video; media.append(vid); vid.play().catch(()=>{});
+      } else if(tile.dataset.full){
+        const img=document.createElement('img'); img.src=tile.dataset.full; img.alt=tile.dataset.caption||'Speed Academy athlete photo'; media.append(img);
       }
-    });
-  });
-  closeButton.addEventListener('click', closeGallery);
-  dialog.addEventListener('click', event => {if(event.target === dialog) closeGallery();});
-  dialog.addEventListener('close', () => {
-    const video=mediaContainer.querySelector('video');
-    if(video){ video.pause();video.removeAttribute('src');video.load(); }
-    mediaContainer.replaceChildren();
-    lastTrigger?.focus();
-  });
-})();
-
-
-
-// Parent inquiry: create a message on the visitor's own device; no data is stored or submitted by this site.
-(() => {
-  const form = document.getElementById('inquiry-form');
-  if (!form) return;
-  const feedback = document.getElementById('form-feedback');
-  const copy = document.getElementById('copy-inquiry');
-  const textButton = document.getElementById('prepare-text');
-  const parent = document.getElementById('parent-name');
-  const athlete = document.getElementById('athlete-name');
-  const age = document.getElementById('athlete-age');
-  const interest = document.getElementById('training-interest');
-  const notes = document.getElementById('inquiry-notes');
-  const consent = document.getElementById('inquiry-consent');
-  const phone = '+14074310339';
-  const academyEmail = 'speedacademytf@gmail.com';
-  function message() {
-    const values = [
-      'Hi Coach Tevin, I would like information about Speed Academy.',
-      `Parent/guardian: ${parent.value.trim()}`,
-      `Athlete first name: ${athlete.value.trim()}`,
-      `Age: ${age.value.trim()}`,
-      `Training interest: ${interest.value}`,
-      `Questions/goals: ${notes.value.trim() || 'Please share current schedule, location, fees, and availability.'}`
-    ];
-    return values.join('\n');
+      dialog.showModal();
+    }));
+    const shut=()=>{const v=media.querySelector('video');if(v)v.pause();dialog.close();media.replaceChildren();};
+    close?.addEventListener('click',shut);
+    dialog.addEventListener('cancel',e=>{e.preventDefault();shut();});
+    dialog.addEventListener('click',e=>{if(e.target===dialog)shut();});
   }
-  function validate() {
-    feedback.textContent = '';
-    if (!form.checkValidity()) {
-      const firstBad = [...form.elements].find(el => el.willValidate && !el.validity.valid);
-      firstBad?.focus();
-      if (!consent.checked && firstBad === consent) feedback.textContent='Please confirm that you understand this is an inquiry, not enrollment.';
-      else feedback.textContent='Please complete the required fields before preparing your inquiry.';
-      return false;
-    }
-    return true;
-  }
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!validate()) return;
-    const subject = `Speed Academy athlete inquiry — ${athlete.value.trim()}`;
-    const url = 'mailto:' + academyEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message());
-    feedback.textContent='Opening your email app with a draft to ' + academyEmail + '. Review and press Send. If it does not open, use COPY MESSAGE and email us directly.';
-    window.location.href = url;
-  });
-  textButton.addEventListener('click', () => {
-    if (!validate()) return;
-    const url = 'sms:' + phone + '?body=' + encodeURIComponent(message());
-    feedback.textContent='Opening your messaging app. Review your prepared text and press Send. If it does not open, use COPY MESSAGE and text (407) 431-0339.';
-    window.location.href = url;
-  });
-  copy.addEventListener('click', async () => {
-    if (!validate()) return;
-    try {
-      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(message());
-      else {
-        const textarea=document.createElement('textarea');
-        textarea.value=message();document.body.appendChild(textarea);textarea.select();
-        if (!document.execCommand('copy')) throw new Error('copy unavailable');
-        textarea.remove();
-      }
-      feedback.textContent='Inquiry copied. Paste it into a text to (407) 431-0339 or an email to ' + academyEmail + ', then press Send.';
-    } catch (error) {
-      feedback.textContent='Copy is unavailable in this browser. Use PREPARE EMAIL or PREPARE TEXT, or call Coach Tevin at (407) 431-0339.';
-    }
+  document.querySelectorAll('[data-choice]').forEach(link=>link.addEventListener('click',()=>{
+    const select=document.querySelector('#sa-inquiry-form select[name="program"]');
+    if(select)select.value=link.dataset.choice;
+  }));
+  const form=document.querySelector('#sa-inquiry-form');
+  const status=document.querySelector('#sa-inquiry-status');
+  form?.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!form.reportValidity())return;
+    const data=new FormData(form);
+    const lines=['Speed Academy Athlete Inquiry','',`Parent/guardian: ${data.get('parent')}`,`Athlete first name: ${data.get('athlete')}`,`Athlete age: ${data.get('age')}`,`Program: ${data.get('program')}`,`Questions: ${data.get('notes')||'None provided'}`];
+    const url=`mailto:speedacademytf@gmail.com?subject=${encodeURIComponent('Speed Academy Athlete Inquiry')}&body=${encodeURIComponent(lines.join('\n'))}`;
+    status.textContent='Your email app will open with a prepared inquiry. Review it and press Send.';
+    window.location.href=url;
   });
 })();
 
-// Hero video runs only once. Hold last frame; never loop.
-(() => { const hero=document.querySelector('.hero-logo__video'); if(!hero)return; hero.loop=false; if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ hero.pause(); return; } hero.addEventListener('ended',()=>{hero.pause();}); })();
 
-
-// Preselect the corresponding team when a parent clicks a team-specific inquiry link.
+// Speed Academy athlete registration -> hosted Stripe Checkout for Track Team.
+// The website is static: no athlete/guardian data is sent or stored in a backend.
 (() => {
-  const interest = document.getElementById('training-interest');
-  if (!interest) return;
-  document.querySelectorAll('[data-program-choice]').forEach(link => {
-    link.addEventListener('click', () => {
-      const value = link.getAttribute('data-program-choice');
-      if ([...interest.options].some(option => option.value === value)) interest.value = value;
-    });
-  });
+ const reg=document.getElementById('sa-registration-form');
+ if(!reg)return;
+ const team=reg.querySelector('[name="team"]');
+ const status=document.getElementById('sa-reg-status');
+ const submit=document.getElementById('sa-reg-submit');
+ const fallback=document.getElementById('sa-reg-fallback');
+ const stripeUrl='https://buy.stripe.com/dRm9ATgvD3EWcBbfPHes001';
+
+ const updateAction=()=>{
+   submit.textContent=team.value==='Track Team'
+     ? 'CONTINUE TO SECURE STRIPE CHECKOUT ↗'
+     : team.value==='Competitive Team'
+       ? 'PREPARE COMPETITIVE TEAM APPLICATION EMAIL ↗'
+       : 'SELECT TEAM TO CONTINUE ↗';
+   // Hide any old payment fallback when changing team to prevent an invite-only
+   // family from accidentally following a Track Team payment link.
+   fallback.hidden=true;
+   status.textContent='';
+ };
+
+ const setTeam=(value)=>{
+   team.value=value;
+   if(value)team.dispatchEvent(new Event('change',{bubbles:true}));
+ };
+ document.querySelectorAll('[data-registration-team]').forEach(a=>{
+   a.addEventListener('click',()=>setTeam(a.dataset.registrationTeam));
+ });
+ team.addEventListener('change',updateAction);
+ updateAction();
+
+ document.getElementById('sa-reg-print')?.addEventListener('click',()=>{
+   status.textContent='The print dialog is opening. Choose Save as PDF to keep a completed copy for Speed Academy.';
+   window.print();
+ });
+
+ reg.addEventListener('submit',e=>{
+   e.preventDefault();
+   fallback.hidden=true;
+   if(!reg.reportValidity())return;
+   if(!document.getElementById('sa-reg-ack').checked){
+     status.textContent='Please confirm the parent / guardian acknowledgment.';
+     return;
+   }
+
+   const d=new FormData(reg);
+   const requestedTeam=String(d.get('team')||'');
+   if(requestedTeam==='Track Team'){
+     // Must be called directly in the submit event to avoid mobile pop-up blockers.
+     // The original form tab stays open, so parents can save/print their details.
+     const popup=window.open(stripeUrl,'_blank');
+     if(popup){try{popup.opener=null;}catch(_){}}
+     status.textContent='Secure Stripe Checkout '+(popup?'opened in a new tab.':'may have been blocked by your browser.')+
+       ' Your registration details have NOT been sent. Return here and use PRINT COMPLETED FORM to save a copy for Speed Academy.';
+     fallback.hidden=false;
+     return;
+   }
+
+   if(requestedTeam==='Competitive Team'){
+     const safe=(name)=>String(d.get(name)||'').trim().replace(/[\\r\\n]+/g,' ');
+     // Only the limited inquiry is drafted; sensitive health, DOB and
+     // emergency contact information never enters the mailto URL.
+     const lines=[
+       'Speed Academy Competitive Team — Application Inquiry','',
+       'Requested team: Competitive Team (invitation only)',
+       'Athlete: '+safe('first_name')+' '+safe('last_name'),
+       'Guardian: '+safe('guardian'),
+       'Guardian phone: '+safe('guardian_phone'),
+       'Guardian email: '+safe('guardian_email'),
+       'Events of interest: '+(safe('events')||'Not provided'),
+       '',
+       'Please review eligibility and advise on invitation/selection steps.',
+       'This email is an inquiry, not a completed registration.'
+     ];
+     const mailto='mailto:speedacademytf@gmail.com?subject='+
+       encodeURIComponent('Speed Academy Competitive Team Application Inquiry')+
+       '&body='+encodeURIComponent(lines.join('\\n'));
+     status.textContent='Opening an email draft. Review it and press Send. No application has been submitted automatically; no payment is required here.';
+     window.location.href=mailto;
+   }
+ });
 })();
+

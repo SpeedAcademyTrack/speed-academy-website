@@ -8,7 +8,7 @@
   <meta property="og:title" content="Speed Academy | There Is No Limit">
   <meta property="og:description" content="Speed development. Track & field fundamentals. Beginner through elite programs.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/speed-academy-hero-fhd.webp">
+  <meta property="og:image" content="assets/speed-academy-stadium-hero.jpg">
   <title>Speed Academy | There Is No Limit</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,39 +19,45 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <nav class="quick-nav" aria-label="Main website navigation">
-    <button class="sa-menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open navigation menu">
-      <span class="menu-button__label">MENU</span><span class="menu-button__bars" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
-    <div class="quick-nav__links" id="main-navigation">
-      <a href="#top">HOME</a>
-      <a href="#training">TRAINING</a>
-      <a href="#results">OUR RESULTS</a>
-      <a href="#program-info">PROGRAM INFO</a>
-      <a href="#gallery">GALLERY</a>
-      <a class="quick-nav__contact" href="#inquiry">GET STARTED <span aria-hidden="true">↗</span></a>
-    </div>
-  </nav>
-
   <main id="main">
-    <section class="hero hero--logo" id="top" aria-label="Speed Academy — There Is No Limit">
-      <video class="hero-logo__image hero-logo__video" autoplay muted playsinline preload="metadata" poster="assets/speed-academy-hero-fhd.webp" width="1920" height="1080" aria-label="Speed Academy hero: athlete takes visible steps into the frame, stops, then holds a pointing pose beside the SA logo; plays once">
-        <source src="assets/speed-academy-footsteps-stop-pose.mp4" type="video/mp4">
-        <img src="assets/speed-academy-hero-fhd.webp" alt="Speed Academy SA logo and There Is No Limit motto inside an aqua-lit athletics stadium">
-      </video>
-      <div class="hero-logo__actions">
-        <a class="hero-logo__button" href="#inquiry" aria-label="Get started — send Coach Tevin an inquiry">GET STARTED <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-    <!-- Speed Academy program highlights & recognition: supplied by Speed Academy. -->
-    <section class="academy-highlights academy-highlights--hd" aria-label="Speed Academy program facts and recognition">
-      <div class="container academy-highlights__inner">
-        <img class="academy-highlights__image" src="assets/recognition/academy-highlights-hd.png" width="1365" height="768" alt="Speed Academy highlights showing 25 plus college commits, athlete ages 8 to 18, session length 1 hour, featured on News 6 Orlando, and Step Up For Students EMA Marketplace Provider" loading="eager" decoding="async">
+    <section class="hero hero--real-athlete" id="top" aria-label="Speed Academy athlete walks onto track, then points toward Get Started">
+      <div class="hero-real-athlete__frame">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/speed-academy-hero-still.webp" type="image/webp">
+          <img class="hero-real-athlete__image" src="assets/speed-academy-real-athlete-slow.gif" alt="Speed Academy athlete in blue uniform walks onto an aqua stadium track, then stops and points toward the Get Started button beneath the hero." width="553" height="462" fetchpriority="high" decoding="async">
+        </picture>
+        
       </div>
     </section>
 
-    <section class="statement-band" aria-label="Speed Academy message"><div class="container statement-inner"><span class="tiny-label">THE MISSION</span><p>FIND YOUR <em>NEXT LEVEL.</em></p></div></section>
+    <section class="statement-band" aria-label="Speed Academy message and getting started">
+      <div class="container statement-inner statement-inner--cta">
+        <span class="tiny-label">THE MISSION</span>
+        <p>FIND YOUR <em>NEXT LEVEL.</em></p>
+        <a class="statement-cta" href="#registration" aria-label="Get started with Speed Academy — go to athlete registration">GET STARTED <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="statement-mobile-art">
+        <img src="assets/mobile/speed-academy-mobile-banner.png" width="1206" height="294"
+             alt="FIND YOUR NEXT LEVEL. GET STARTED." loading="eager" decoding="async">
+        <a class="statement-mobile-tap" href="#registration"
+           aria-label="Get started with Speed Academy — open the athlete registration form"></a>
+      </div>
+    </section>
+
+
+    <section class="sa-highlights" aria-label="Speed Academy achievements and recognition">
+      <div class="container">
+        <img class="sa-highlights__graphic" src="assets/recognition/academy-highlights-hd.png" width="1365" height="768" loading="lazy" decoding="async" alt="Speed Academy program facts: 25+ college commits; athlete ages 8–18; one-hour training session highlight; featured on News 6 Orlando; Step Up For Students EMA Marketplace Provider">
+        <div class="sa-highlights__mobile">
+          <div><small>COLLEGE COMMITS</small><strong>25+</strong></div><div><small>ATHLETE AGES</small><strong>8–18</strong></div>
+          <div class="sa-highlights__note">SESSION LENGTH: <b>1 hr</b> <span>Featured program highlight. Track Team practices below run 90 minutes.</span></div>
+          <div class="sa-highlights__logos"><figure><img src="assets/recognition/news6-orlando.png" width="122" height="124" alt="News 6 Orlando" loading="lazy"><figcaption>FEATURED ON NEWS 6 ORLANDO</figcaption></figure><img src="assets/recognition/step-up-ema.png" width="381" height="126" alt="Step Up For Students / EMA Marketplace Provider" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <nav class="sa-quick-links" aria-label="Explore Speed Academy"><div class="container"><a href="#track-teams">TRACK TEAMS</a><a href="#registration">REGISTER</a><a href="#gallery">GALLERY</a><a href="#inquiry">PARENT INQUIRY</a><a href="#contact">CONTACT</a></div></nav>
 
     <section class="why-section section-pad" id="why" aria-labelledby="why-heading">
       <div class="container why-grid">
@@ -59,11 +65,11 @@
           <div class="eyebrow eyebrow--dark"><span class="eyebrow-line" aria-hidden="true"></span> FOR ATHLETES &amp; FAMILIES</div>
           <h2 id="why-heading">WHY FAMILIES<br>CHOOSE <em>SPEED<br>ACADEMY.</em></h2>
           <p>Developing athletes through purposeful training, strong fundamentals, and a positive environment. Start a conversation about your athlete's goals.</p>
-          <a href="#inquiry" class="text-cta">GETTING STARTED TODAY <span aria-hidden="true">↗</span></a>
+          <a href="#track-teams" class="text-cta">GETTING STARTED TODAY <span aria-hidden="true">↗</span></a>
         </div>
         <div class="benefits" role="list" aria-label="Speed Academy advantages">
           <div class="benefit" role="listitem"><span class="benefit-check" aria-hidden="true">✓</span><span>40+ Nationally Ranked Athletes</span></div>
-          <div class="benefit" role="listitem"><span class="benefit-check" aria-hidden="true">✓</span><span>25+ College Commits</span></div>
+          <div class="benefit" role="listitem"><span class="benefit-check" aria-hidden="true">✓</span><span>25 College Recruits</span></div>
           <div class="benefit" role="listitem"><span class="benefit-check" aria-hidden="true">✓</span><span>Speed Development Specialists</span></div>
           <div class="benefit" role="listitem"><span class="benefit-check" aria-hidden="true">✓</span><span>Track &amp; Field Fundamentals</span></div>
           <div class="benefit" role="listitem"><span class="benefit-check" aria-hidden="true">✓</span><span>Performance Training</span></div>
@@ -72,40 +78,6 @@
         </div>
       </div>
     </section>
-
-
-    <section class="results-section section-pad" id="results" aria-labelledby="results-heading">
-      <div class="container">
-        <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PERFORMANCE / PROGRESS</div>
-        <div class="results-layout">
-          <div class="results-intro">
-            <h2 id="results-heading">BUILT FOR<br><em>THE NEXT LEVEL.</em></h2>
-            <p>From learning fundamentals to pursuing the next opportunity, Speed Academy puts development first.</p>
-            <a class="results-link" href="#gallery">MEET THE ATHLETES <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="results-metrics" aria-label="Speed Academy reported accomplishments">
-            <article class="result-metric"><strong>40<span>+</span></strong><div><b>NATIONALLY RANKED<br>ATHLETES</b><p>Reported program achievement</p></div></article>
-            <article class="result-metric"><strong>25<span>+</span></strong><div><b>COLLEGE<br>COMMITS</b><p>Reported program achievement</p></div></article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="promo-ad section-pad" aria-labelledby="promo-ad-heading">
-      <div class="container">
-        <div class="promo-ad__header">
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> FEATURED / TRACK TEAM AD</div>
-          <h2 id="promo-ad-heading">TRACK REGISTRATION<br><em>IS NOW OPEN.</em></h2>
-          <p>Use this featured promo to direct families into the Speed Academy track-team information and inquiry section.</p>
-        </div>
-        <a class="promo-ad__card" href="#program-info" aria-label="View Speed Academy track registration ad and jump to track team information">
-          <img src="assets/ads/track-registration-open.jpg" width="1080" height="1350" alt="Speed Academy Track Registration is now open promotional ad with athlete portrait and join the Speed Academy track team message" loading="lazy" decoding="async">
-          <span class="promo-ad__cta">VIEW TRACK TEAM INFO <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="promo-ad__pay" href="https://buy.stripe.com/dRm9ATgvD3EWcBbfPHes001" target="_blank" rel="noopener noreferrer" aria-label="Pay Speed Academy Track Team registration using Stripe Checkout in a new tab">PAY TRACK REGISTRATION <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
 
     <section class="training-section section-pad" id="training" aria-labelledby="training-heading">
       <div class="container">
@@ -119,148 +91,133 @@
     </section>
 
 
-
-    <section class="program-info section-pad" id="program-info" aria-labelledby="program-info-heading">
+    <section class="sa-programs section-pad" id="track-teams" aria-labelledby="sa-programs-heading">
       <div class="container">
-        <div class="program-info__header">
-          <div>
-            <div class="eyebrow eyebrow--dark"><span class="eyebrow-line" aria-hidden="true"></span> SPEED ACADEMY / TRACK &amp; FIELD</div>
-            <h2 id="program-info-heading">CHOOSE YOUR<br><em>TRACK TEAM.</em></h2>
-          </div>
-          <p>Two training paths for the next generation of athletes. Find the right schedule and connect with Coach Tevin to get started.</p>
-        </div>
-
-        <div class="track-team-grid">
-          <article class="track-team-card" aria-labelledby="track-team-heading">
-            <div class="track-team-card__top"><span class="track-team-card__tag">01 / SPEED ACADEMY TRACK</span><span class="track-team-card__type">TEAM INFO</span></div>
-            <h3 id="track-team-heading">TRACK<br>TEAM<span class="track-team-card__period">.</span></h3>
-            <p class="track-team-card__intro">Track and field training for athletes ages 5–14.</p>
-            <dl class="track-team-details">
-              <div><dt>FIRST PRACTICE</dt><dd><time datetime="2026-01-11">JAN 11, 2026</time></dd></div>
-              <div><dt>TRAINING DAYS</dt><dd>MONDAY &amp; WEDNESDAY</dd></div>
-              <div><dt>PRACTICE TIME</dt><dd>6:00–7:30 PM</dd></div>
-              <div><dt>ATHLETE AGES</dt><dd>5–14</dd></div>
-            </dl>
-            <div class="track-team-card__fee">
-              <span class="track-team-card__fee-label">REGISTRATION FEE</span>
-              <strong>$300</strong>
-              <p>Includes <b>uniform, sweats, bag, and training gear.</b></p>
-            </div>
-            <a class="track-team-card__button track-team-card__button--stripe" href="https://buy.stripe.com/dRm9ATgvD3EWcBbfPHes001" target="_blank" rel="noopener noreferrer" aria-label="Pay Track Team registration using secure Stripe Checkout, opens a new tab">PAY TRACK REGISTRATION <span aria-hidden="true">↗</span></a>
-            <a class="track-team-card__inquire" href="#inquiry" data-program-choice="Speed Academy Track Team">QUESTIONS? INQUIRE FIRST <span aria-hidden="true">↗</span></a>
-            <p class="track-team-card__checkout-note">Payments are processed through Stripe. Confirm the total shown at checkout before paying. Athlete enrollment information is collected separately.</p>
+        <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> SPEED ACADEMY TRACK &amp; FIELD</div>
+        <div class="sa-section-head"><h2 id="sa-programs-heading">CHOOSE YOUR<br><em>TRACK TEAM.</em></h2><p>Two options to develop your athlete. Contact Speed Academy to confirm current season dates and availability.</p></div>
+        <div class="sa-program-grid">
+          <article class="sa-program-card">
+            <span class="sa-program-card__tag">01 / TRACK TEAM</span><h3>TRACK<br>TEAM.</h3><div class="sa-program-card__price">$300 <span>registration</span></div>
+            <dl><div><dt>AGES</dt><dd>5–14</dd></div><div><dt>DAYS</dt><dd>Monday &amp; Wednesday</dd></div><div><dt>TIME</dt><dd>6:00–7:30 PM</dd></div><div><dt>FIRST PRACTICE</dt><dd>January 11, 2026 <small>(provided date — confirm current season)</small></dd></div></dl>
+            <p>Includes uniform, sweats, bag and training gear.</p>
+            <a class="sa-program-card__pay" href="#registration" data-registration-team="Track Team">COMPLETE FORM &amp; PAY <span aria-hidden="true">↗</span></a>
+            <a class="sa-program-card__secondary sa-program-card__register" href="#registration" data-registration-team="Track Team">FILL OUT ATHLETE FORM ↗</a><a class="sa-program-card__secondary" href="#inquiry" data-choice="Speed Academy Track Team">ASK ABOUT TRACK TEAM ↗</a>
+            <small class="sa-program-card__disclaimer">Confirm the amount displayed by Stripe before paying; payment does not automatically submit athlete information.</small>
           </article>
-
-          <article class="track-team-card track-team-card--competitive" aria-labelledby="competitive-team-heading">
-            <div class="track-team-card__top"><span class="track-team-card__tag">02 / ADVANCED TRACK</span><span class="track-team-card__type">LIMITED SPOTS</span></div>
-            <h3 id="competitive-team-heading">COMPETITIVE<br>TEAM<span class="track-team-card__period">.</span></h3>
-            <p class="track-team-card__intro">A selective track team for invited or approved athletes.</p>
-            <dl class="track-team-details">
-              <div><dt>FIRST PRACTICE</dt><dd><time datetime="2026-01-11">JAN 11, 2026</time></dd></div>
-              <div><dt>TRAINING DAYS</dt><dd>MON, WED &amp; FRI</dd></div>
-              <div><dt>PRACTICE TIME</dt><dd>6:00–7:30 PM</dd></div>
-              <div><dt>ATHLETE AGES</dt><dd>8–14</dd></div>
-            </dl>
-            <div class="track-team-card__selection">
-              <span class="track-team-card__selection-label">TEAM SELECTION</span>
-              <strong>APPLICATION &amp; INVITATION ONLY</strong>
-              <p>Limited spots available. Contact Coach Tevin about eligibility and the selection process.</p>
-            </div>
-            <a class="track-team-card__button" href="#inquiry" data-program-choice="Competitive Team">REQUEST TEAM INFORMATION <span aria-hidden="true">↗</span></a>
+          <article class="sa-program-card sa-program-card--competitive">
+            <span class="sa-program-card__tag">02 / COMPETITIVE TEAM</span><h3>COMPETITIVE<br>TEAM.</h3><span class="sa-program-card__limited">APPLY &amp; INVITE ONLY · LIMITED SPOTS</span>
+            <dl><div><dt>AGES</dt><dd>8–14</dd></div><div><dt>DAYS</dt><dd>Monday, Wednesday &amp; Friday</dd></div><div><dt>TIME</dt><dd>6:00–7:30 PM</dd></div><div><dt>FIRST PRACTICE</dt><dd>January 11, 2026 <small>(provided date — confirm current season)</small></dd></div></dl>
+            <p>Selection is by application and invitation. Contact Coach Tevin about eligibility and open spots.</p>
+            <a class="sa-program-card__pay sa-program-card__pay--competitive" href="#registration" data-registration-team="Competitive Team">APPLY / COMPLETE FORM <span aria-hidden="true">↗</span></a>
           </article>
         </div>
-        <div class="track-team-footnote"><span>Practice location not yet listed.</span><span>Confirm the first-practice date with Coach Tevin before attending.</span><a href="tel:+14074310339">CALL (407) 431-0339 <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
-    <section class="gallery-section section-pad" id="gallery" aria-labelledby="gallery-heading">
-      <div class="container gallery-container">
-        <div class="gallery-header">
+    <section class="sa-registration section-pad" id="registration" aria-labelledby="sa-registration-title">
+      <div class="container">
+        <div class="sa-reg-heading">
           <div>
-            <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> SPEED ACADEMY / PHOTO GALLERY</div>
-            <h2 id="gallery-heading">OUR ATHLETES.<br><em>OUR MOMENTS.</em></h2>
+            <div class="eyebrow eyebrow--dark"><span class="eyebrow-line" aria-hidden="true"></span> SPEED ACADEMY / ATHLETE INTAKE</div>
+            <h2 id="sa-registration-title">TRACK &amp; FIELD<br><em>REGISTRATION FORM.</em></h2>
+            <p>Complete the athlete details below. Track Team families can continue directly to secure Stripe Checkout after validating the form; Competitive Team applicants prepare an inquiry for Coach Tevin.</p>
           </div>
-          <div class="gallery-header__aside"><span class="gallery-count">06 PHOTOS <span aria-hidden="true">/</span> 01 VIDEO</span><p>A look at the athletes, team, and moments that make Speed Academy.</p></div>
+          <div class="sa-reg-summary" aria-label="Registration program details"><span>TRACK TEAM</span><strong>$300</strong><small>Ages 5–14 · Uniform, sweats, bag &amp; training gear</small><span class="sa-reg-summary__second">COMPETITIVE TEAM</span><small>Ages 8–14 · Apply &amp; invitation only</small></div>
         </div>
-        <div class="gallery-grid" aria-label="Speed Academy athlete photos and video">
-          <button class="gallery-tile gallery-tile--team" type="button" data-gallery-type="image" data-full="assets/gallery/team-at-the-meet.jpg" data-alt="The Speed Academy team together at a track meet" aria-label="View larger photo: TEAM MOMENTS">
-            <img src="assets/gallery/team-at-the-meet-thumb.webp" alt="The Speed Academy team together at a track meet" loading="lazy" decoding="async" width="720" height="900">
-            <span class="gallery-tile__caption"><span>TEAM MOMENTS</span><span class="gallery-tile__arrow" aria-hidden="true">↗</span></span>
-          </button>
-          <button class="gallery-tile gallery-tile--crown" type="button" data-gallery-type="image" data-full="assets/gallery/athlete-celebration.jpg" data-alt="Smiling athlete celebrating in a crown and track uniform" aria-label="View larger photo: CELEBRATE THE JOURNEY">
-            <img src="assets/gallery/athlete-celebration-thumb.webp" alt="Smiling athlete celebrating in a crown and track uniform" loading="lazy" decoding="async" width="720" height="900">
-            <span class="gallery-tile__caption"><span>CELEBRATE THE JOURNEY</span><span class="gallery-tile__arrow" aria-hidden="true">↗</span></span>
-          </button>
-          <button class="gallery-tile" type="button" data-gallery-type="image" data-full="assets/gallery/athlete-portrait-glasses.jpg" data-alt="Speed Academy athlete in blue race uniform smiling with arms folded" aria-label="View larger photo: THE ATHLETES">
-            <img src="assets/gallery/athlete-portrait-glasses-thumb.webp" alt="Speed Academy athlete in blue race uniform smiling with arms folded" loading="lazy" decoding="async" width="720" height="900">
-            <span class="gallery-tile__caption"><span>THE ATHLETES</span><span class="gallery-tile__arrow" aria-hidden="true">↗</span></span>
-          </button>
-          <button class="gallery-tile" type="button" data-gallery-type="image" data-full="assets/gallery/sprinter-on-track.jpg" data-alt="Speed Academy sprinter crouching on the track with racing shoes" aria-label="View larger photo: RACE READY">
-            <img src="assets/gallery/sprinter-on-track-thumb.webp" alt="Speed Academy sprinter crouching on the track with racing shoes" loading="lazy" decoding="async" width="720" height="900">
-            <span class="gallery-tile__caption"><span>RACE READY</span><span class="gallery-tile__arrow" aria-hidden="true">↗</span></span>
-          </button>
-          <button class="gallery-tile" type="button" data-gallery-type="image" data-full="assets/gallery/athlete-portrait.jpg" data-alt="Speed Academy athlete on the track wearing a blue team uniform" aria-label="View larger photo: CONFIDENCE &amp; FOCUS">
-            <img src="assets/gallery/athlete-portrait-thumb.webp" alt="Speed Academy athlete on the track wearing a blue team uniform" loading="lazy" decoding="async" width="720" height="900">
-            <span class="gallery-tile__caption"><span>CONFIDENCE & FOCUS</span><span class="gallery-tile__arrow" aria-hidden="true">↗</span></span>
-          </button>
-          <button class="gallery-tile" type="button" data-gallery-type="image" data-full="assets/gallery/medal-athlete.jpg" data-alt="Speed Academy athlete smiling and showing medals on the track" aria-label="View larger photo: ACHIEVEMENT">
-            <img src="assets/gallery/medal-athlete-thumb.webp" alt="Speed Academy athlete smiling and showing medals on the track" loading="lazy" decoding="async" width="720" height="900">
-            <span class="gallery-tile__caption"><span>ACHIEVEMENT</span><span class="gallery-tile__arrow" aria-hidden="true">↗</span></span>
-          </button>
-          <button class="gallery-tile gallery-tile--video" type="button" data-gallery-type="video" data-full="assets/gallery/speed-academy-behind-the-scenes.mp4" aria-label="Play Speed Academy athlete video">
-            <img src="assets/gallery/speed-academy-video-poster.webp" alt="Speed Academy athlete in a blue uniform on the track, from the team video" loading="lazy" decoding="async" width="512" height="910">
-            <span class="gallery-video-play" aria-hidden="true"><span>▶</span></span>
-            <span class="gallery-tile__caption"><span>WATCH THE ATHLETES IN ACTION</span><span class="gallery-tile__arrow" aria-hidden="true">↗</span></span>
-          </button>
-        </div>
-        <p class="gallery-note">Click or tap any photo to view it full-size. Play the team video directly in the gallery.</p>
+        <div class="sa-reg-bar"><strong>ATHLETE REGISTRATION</strong><span>Parent / guardian completes this form</span></div>
+        <form id="sa-registration-form" class="sa-reg-form" autocomplete="on">
+          <fieldset class="sa-reg-group"><legend><span>01</span> Athlete information</legend>
+            <div class="sa-reg-grid sa-reg-grid--2">
+              <label>Legal first name <span class="sa-req">*</span><input name="first_name" required maxlength="60" autocomplete="given-name" placeholder="First name"></label>
+              <label>Last name <span class="sa-req">*</span><input name="last_name" required maxlength="60" autocomplete="family-name" placeholder="Last name"></label>
+              <label>Preferred name <input name="preferred_name" maxlength="60" placeholder="Optional"></label>
+              <label>Birthdate <span class="sa-req">*</span><input name="birthdate" type="date" required></label>
+              <label>Current school <input name="school" maxlength="90" placeholder="School name"></label>
+              <label>Current grade <select name="grade"><option value="">Select grade</option><option>Pre-K</option><option>Kindergarten</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>Other</option></select></label>
+              <label>City <input name="city" maxlength="70" autocomplete="address-level2"></label>
+              <label>State <input name="state" maxlength="40" autocomplete="address-level1" value="Florida"></label>
+            </div>
+          </fieldset>
+          <fieldset class="sa-reg-group"><legend><span>02</span> Team and track experience</legend>
+            <div class="sa-reg-grid sa-reg-grid--2">
+              <label>Team requested <span class="sa-req">*</span><select name="team" id="sa-reg-team" required><option value="">Select a team</option><option value="Track Team">Track Team — ages 5–14</option><option value="Competitive Team">Competitive Team — ages 8–14 (invite only)</option></select></label>
+              <label>Track &amp; field experience <select name="experience"><option value="">Select experience</option><option>First season</option><option>1 year</option><option>2–3 years</option><option>4+ years</option></select></label>
+              <label>Events of interest <input name="events" maxlength="120" placeholder="e.g., 100m, 200m, long jump"></label>
+              <label>Previous team or club <input name="previous_team" maxlength="90" placeholder="Optional"></label>
+              <label>Is athlete on a school track team? <select name="school_team"><option value="">Select</option><option>Yes</option><option>No</option><option>Not applicable</option></select></label>
+              <label>Requested program status <select name="status"><option>New athlete</option><option>Returning athlete</option><option>Referred / invited</option></select></label>
+            </div>
+          </fieldset>
+          <fieldset class="sa-reg-group"><legend><span>03</span> Parent / guardian contact</legend>
+            <div class="sa-reg-grid sa-reg-grid--2">
+              <label>Primary parent / guardian <span class="sa-req">*</span><input name="guardian" required maxlength="100" autocomplete="name" placeholder="Full name"></label>
+              <label>Relationship <input name="relationship" maxlength="40" placeholder="Parent / guardian"></label>
+              <label>Mobile phone <span class="sa-req">*</span><input name="guardian_phone" type="tel" required maxlength="30" autocomplete="tel" placeholder="(407) 555-0123"></label>
+              <label>Email <span class="sa-req">*</span><input name="guardian_email" type="email" required maxlength="120" autocomplete="email" placeholder="parent@example.com"></label>
+              <label>Second parent / guardian <input name="guardian2" maxlength="100" placeholder="Optional"></label>
+              <label>Second guardian phone <input name="guardian2_phone" type="tel" maxlength="30" placeholder="Optional"></label>
+            </div>
+          </fieldset>
+          <fieldset class="sa-reg-group"><legend><span>04</span> Emergency contact</legend>
+            <div class="sa-reg-grid sa-reg-grid--2">
+              <label>Emergency contact full name <span class="sa-req">*</span><input name="emergency_name" required maxlength="100" placeholder="Not the primary guardian if possible"></label>
+              <label>Emergency phone <span class="sa-req">*</span><input name="emergency_phone" type="tel" required maxlength="30" placeholder="Phone number"></label>
+              <label>Relationship to athlete <input name="emergency_relationship" maxlength="60" placeholder="Optional"></label>
+              <label>Safety or accommodation follow-up needed? <select name="safety_followup"><option>No</option><option>Yes — contact parent privately</option></select></label>
+            </div>
+            <p class="sa-reg-help">Please discuss medical conditions, allergies, and detailed safety needs privately with Coach Tevin; do not place sensitive health details into the prepared email.</p>
+          </fieldset>
+          <fieldset class="sa-reg-group"><legend><span>05</span> Gear sizes</legend>
+            <p class="sa-reg-help">Track Team registration includes uniform, sweats, bag and training gear. Final sizing is confirmed by the team.</p>
+            <div class="sa-reg-grid sa-reg-grid--4">
+              <label>Uniform top <select name="top_size"><option value="">Select size</option><option>YS</option><option>YM</option><option>YL</option><option>YXL</option><option>AS</option><option>AM</option><option>AL</option><option>AXL</option><option>A2XL</option></select></label>
+              <label>Uniform shorts <select name="short_size"><option value="">Select size</option><option>YS</option><option>YM</option><option>YL</option><option>YXL</option><option>AS</option><option>AM</option><option>AL</option><option>AXL</option><option>A2XL</option></select></label>
+              <label>Warm-up / sweats <select name="sweat_size"><option value="">Select size</option><option>YS</option><option>YM</option><option>YL</option><option>YXL</option><option>AS</option><option>AM</option><option>AL</option><option>AXL</option><option>A2XL</option></select></label>
+              <label>Shoe size (optional) <input name="shoe_size" maxlength="20" placeholder="e.g., 7Y / 9M"></label>
+            </div>
+          </fieldset>
+          <div class="sa-reg-footer">
+            <label class="sa-reg-consent"><input type="checkbox" id="sa-reg-ack" required><span>I am the parent or legal guardian and confirm these details are accurate. I understand my information is not electronically submitted or saved by this website. For Track Team, checkout opens Stripe separately, and I must provide the completed registration details to Speed Academy to finish enrollment. Competitive Team requires an invitation.</span></label>
+            <p class="sa-reg-help">This website does not save or transmit the filled registration form. Please select PRINT COMPLETED FORM to save a copy for Speed Academy. Track Team submit opens secure Stripe checkout in a new tab; it does NOT send your form details or automatically enroll the athlete. Competitive Team submit prepares a brief email inquiry without birthdate or emergency details.</p>
+            <div class="sa-reg-actions"><button class="sa-reg-btn sa-reg-btn--primary" id="sa-reg-submit" type="submit">SELECT TEAM TO CONTINUE ↗</button><button class="sa-reg-btn" type="button" id="sa-reg-print">PRINT COMPLETED FORM</button><a class="sa-reg-btn sa-reg-btn--outline" href="assets/Speed_Academy_Registration_Form.pdf" target="_blank" rel="noopener">BLANK PDF FORM ↗</a></div>
+            <p id="sa-reg-status" role="status" aria-live="polite"></p>
+            <a class="sa-reg-fallback" id="sa-reg-fallback" href="https://buy.stripe.com/dRm9ATgvD3EWcBbfPHes001" target="_blank" rel="noopener noreferrer" hidden>OPEN SECURE STRIPE CHECKOUT ↗</a>
+            <div class="sa-reg-pay"><span>TRACK TEAM · $300 registration</span><small>After validating the form, the submit button opens Stripe. Verify the charge on Stripe before paying. Your completed form still needs to be provided to Speed Academy. Competitive Team is application-and-invitation-only; no payment is requested here.</small></div>
+          </div>
+        </form>
       </div>
     </section>
 
-    <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Speed Academy gallery media viewer">
-      <div class="gallery-lightbox__top"><span>SPEED ACADEMY / GALLERY</span><button type="button" class="gallery-lightbox__close" aria-label="Close image or video">CLOSE <span aria-hidden="true">×</span></button></div>
-      <div class="gallery-lightbox__media" id="gallery-lightbox-media"></div>
-    </dialog>
-
-
-    <section class="inquiry-section section-pad" id="inquiry" aria-labelledby="inquiry-heading">
-      <div class="container inquiry-layout">
-        <div class="inquiry-intro">
-          <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> YOUR ATHLETE / YOUR NEXT STEP</div>
-          <h2 id="inquiry-heading">LET'S GET<br><em>TO WORK.</em></h2>
-          <p>Tell Coach Tevin what your athlete is looking for. This form prepares an email to Speed Academy or a text to Coach Tevin. Review your message and press Send in your email or messaging app.</p>
-          <div class="inquiry-phone"><span>CALL OR TEXT</span><a href="tel:+14074310339">(407) 431-0339</a></div>
-          <div class="inquiry-email"><span>EMAIL SPEED ACADEMY</span><a href="mailto:speedacademytf@gmail.com">speedacademytf@gmail.com</a></div>
-          <p class="inquiry-privacy">No information is saved on this website or sent automatically. This is an inquiry, <strong>not a completed registration</strong>.</p>
-        </div>
-        <div class="inquiry-panel">
-          <div class="inquiry-panel__top"><span>01 / ATHLETE INQUIRY</span><span>NO ACCOUNT NEEDED</span></div>
-          <form id="inquiry-form" novalidate>
-            <div class="form-row">
-              <label>Parent / guardian name <span aria-hidden="true">*</span><input id="parent-name" name="parent" type="text" required maxlength="70" autocomplete="name" placeholder="Your name"></label>
-              <label>Athlete first name <span aria-hidden="true">*</span><input id="athlete-name" name="athlete" type="text" required maxlength="40" autocomplete="off" placeholder="Athlete name"></label>
-            </div>
-            <div class="form-row">
-              <label>Athlete age <span aria-hidden="true">*</span><input id="athlete-age" name="age" type="number" inputmode="numeric" required min="1" max="99" placeholder="Age"></label>
-              <label>Training interest <span aria-hidden="true">*</span>
-                <select id="training-interest" name="interest" required>
-                  <option value="">Select an option</option>
-                  <option>Speed Academy Track Team</option><option>Competitive Team</option><option>Speed development</option><option>Track & field fundamentals</option><option>Performance training</option><option>Not sure — need guidance</option>
-                </select>
-              </label>
-            </div>
-            <label>What would you like to know? <span class="optional">OPTIONAL</span><textarea id="inquiry-notes" name="notes" maxlength="400" rows="3" placeholder="Training goals, schedule questions, current openings..."></textarea></label>
-            <label class="form-consent"><input id="inquiry-consent" type="checkbox" required><span>I understand my email or messaging app will open, and I must press Send. This is an inquiry only—not registration or payment.</span></label>
-            <div class="form-actions"><button class="form-submit" type="submit">PREPARE EMAIL <span aria-hidden="true">↗</span></button><button class="form-copy form-text" type="button" id="prepare-text">PREPARE TEXT</button><button class="form-copy" type="button" id="copy-inquiry">COPY MESSAGE</button></div>
-            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
-          </form>
-          <div class="inquiry-panel__bottom"><span>Prefer to speak directly?</span><a href="tel:+14074310339">CALL COACH TEVIN <span aria-hidden="true">↗</span></a></div>
+    <section class="sa-featured-ad section-pad" id="registration-ad" aria-labelledby="sa-ad-heading">
+      <div class="container sa-featured-ad__layout"><div class="sa-featured-ad__copy"><div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> FEATURED / SPEED ACADEMY TRACK</div><h2 id="sa-ad-heading">TRACK<br><em>REGISTRATION.</em></h2><p>Explore our track team, ask about availability, or go to the secure registration checkout.</p><a class="button button-primary" href="#track-teams">VIEW TEAM DETAILS <span aria-hidden="true">↗</span></a></div><a class="sa-featured-ad__image" href="#track-teams" aria-label="View track team details"><img src="assets/ads/track-registration-open.jpg" width="1080" height="1350" loading="lazy" decoding="async" alt="Speed Academy Track Registration Is Now Open athletic promotion"></a></div>
+    </section>
+    <section class="sa-gallery section-pad" id="gallery" aria-labelledby="sa-gallery-heading">
+      <div class="container"><div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> SPEED ACADEMY / TEAM GALLERY</div><div class="sa-section-head"><h2 id="sa-gallery-heading">OUR ATHLETES.<br><em>OUR MOMENTS.</em></h2><p>Photos and a video from the Speed Academy team.</p></div>
+        <div class="sa-gallery__grid">
+          <button type="button" class="sa-gallery__tile" data-full="assets/gallery/team-at-the-meet.jpg" data-caption="Team moments" aria-label="Open team photo"><img loading="lazy" src="assets/gallery/team-at-the-meet-thumb.webp" alt="Speed Academy athletes together at a track meet"><span>TEAM MOMENTS ↗</span></button>
+          <button type="button" class="sa-gallery__tile" data-full="assets/gallery/athlete-celebration.jpg" data-caption="Celebrate the journey" aria-label="Open athlete celebration photo"><img loading="lazy" src="assets/gallery/athlete-celebration-thumb.webp" alt="Speed Academy athlete wearing a crown"><span>CELEBRATE THE JOURNEY ↗</span></button>
+          <button type="button" class="sa-gallery__tile" data-full="assets/gallery/athlete-portrait-glasses.jpg" data-caption="The athletes" aria-label="Open athlete portrait"><img loading="lazy" src="assets/gallery/athlete-portrait-glasses-thumb.webp" alt="Speed Academy athlete wearing glasses and blue uniform"><span>THE ATHLETES ↗</span></button>
+          <button type="button" class="sa-gallery__tile" data-full="assets/gallery/sprinter-on-track.jpg" data-caption="Race ready" aria-label="Open sprinter photo"><img loading="lazy" src="assets/gallery/sprinter-on-track-thumb.webp" alt="Speed Academy sprinter on running track"><span>RACE READY ↗</span></button>
+          <button type="button" class="sa-gallery__tile" data-full="assets/gallery/athlete-portrait.jpg" data-caption="Confidence and focus" aria-label="Open athlete portrait"><img loading="lazy" src="assets/gallery/athlete-portrait-thumb.webp" alt="Speed Academy athlete in blue kit on track"><span>CONFIDENCE &amp; FOCUS ↗</span></button>
+          <button type="button" class="sa-gallery__tile" data-full="assets/gallery/medal-athlete.jpg" data-caption="Achievement" aria-label="Open medal photo"><img loading="lazy" src="assets/gallery/medal-athlete-thumb.webp" alt="Speed Academy athlete displaying medals"><span>ACHIEVEMENT ↗</span></button>
+          <button type="button" class="sa-gallery__tile sa-gallery__tile--video" data-video="assets/gallery/speed-academy-behind-the-scenes.mp4" aria-label="Play Speed Academy team video"><img loading="lazy" src="assets/gallery/speed-academy-video-poster.webp" alt="Speed Academy athlete video thumbnail"><span>▶ WATCH TEAM VIDEO</span></button>
         </div>
       </div>
     </section>
+    <dialog class="sa-lightbox" id="sa-lightbox" aria-label="Speed Academy media viewer"><div class="sa-lightbox__top"><span>SPEED ACADEMY / GALLERY</span><button type="button" id="sa-lightbox-close" aria-label="Close media viewer">CLOSE ×</button></div><div class="sa-lightbox__media" id="sa-lightbox-media"></div></dialog>
+    <section class="sa-inquiry section-pad" id="inquiry" aria-labelledby="sa-inquiry-heading">
+      <div class="container sa-inquiry__layout"><div><div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> PARENTS / NEXT STEPS</div><h2 id="sa-inquiry-heading">LET'S GET<br><em>TO WORK.</em></h2><p>Contact Speed Academy about your athlete. Your details are drafted into an email, not sent automatically.</p><p><a href="tel:+14074310339">(407) 431-0339</a><br><a href="mailto:speedacademytf@gmail.com">speedacademytf@gmail.com</a></p></div><form id="sa-inquiry-form" class="sa-inquiry__form">
+      <label>Parent / guardian name <input name="parent" required maxlength="70" autocomplete="name" placeholder="Your name"></label><label>Athlete first name <input name="athlete" required maxlength="40" placeholder="First name"></label>
+      <label>Athlete age <input name="age" type="number" required min="1" max="99" placeholder="Age"></label>
+      <label>Training interest <select name="program" required><option value="">Choose a team or program</option><option>Speed Academy Track Team</option><option>Competitive Team</option><option>Speed development</option><option>Track &amp; field fundamentals</option><option>Performance training</option></select></label>
+      <label class="sa-inquiry__full">Questions or training goals (optional) <textarea name="notes" maxlength="500" rows="3" placeholder="Tell us about your athlete"></textarea></label>
+      <p class="sa-inquiry__full sa-inquiry__note">This form prepares an email. Your email app must open and you must press Send; this is not an online enrollment form.</p>
+      <button type="submit" class="button button-primary sa-inquiry__submit">PREPARE EMAIL ↗</button><p id="sa-inquiry-status" class="sa-inquiry__status" aria-live="polite"></p>
+      </form></div>
+    </section>
 
-    <section class="contact-section" id="contact" aria-labelledby="contact-heading"><div class="container contact-inner"><div><div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> CONTACT / COACH TEVIN</div><h2 id="contact-heading">YOUR NEXT STRIDE<br><em>STARTS HERE.</em></h2><p>Ask about age eligibility, practice times, locations, fees, and registration.</p></div><div class="contact-box"><span class="contact-box__eyebrow">READY TO GET STARTED?</span><a class="contact-phone" href="tel:+14074310339">(407) 431-0339</a><a class="contact-email" href="mailto:speedacademytf@gmail.com">speedacademytf@gmail.com</a><a class="button button-primary button-contact" href="tel:+14074310339" aria-label="Get in contact by calling Coach Tevin">GET IN CONTACT <span aria-hidden="true">↗</span></a><a class="contact-inquiry-link" href="#inquiry">SEND AN INQUIRY <span aria-hidden="true">↗</span></a><a class="contact-stripe-link" href="https://buy.stripe.com/dRm9ATgvD3EWcBbfPHes001" target="_blank" rel="noopener noreferrer">PAY TRACK REGISTRATION SECURELY ↗</a><small>Track Team payment is available through Stripe Checkout. The inquiry form is separate and does not submit enrollment automatically.</small></div></div></section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading"><div class="container contact-inner"><div><div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> CONTACT / COACH TEVIN</div><h2 id="contact-heading">YOUR NEXT STRIDE<br><em>STARTS HERE.</em></h2><p>Track Team information, fees, and parent inquiry options are available above. Practice location and the current season start date should be confirmed.</p></div><div class="contact-box"><span class="contact-box__eyebrow">READY TO GET STARTED?</span><a class="contact-phone" href="tel:+14074310339">(407) 431-0339</a><a class="button button-primary button-contact" href="tel:+14074310339">GET IN CONTACT <span aria-hidden="true">↗</span></a><a class="contact-email" href="mailto:speedacademytf@gmail.com">speedacademytf@gmail.com</a><small>Parent inquiries open your email app. Track Team payment uses secure Stripe Checkout. Payment and athlete enrollment are separate steps.</small></div></div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand">SPEED <span>ACADEMY</span><small>AAU TRACK &amp; FIELD</small></div><p>THERE IS NO LIMIT.</p><a href="#top">BACK TO TOP ↑</a></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> SPEED ACADEMY. ALL RIGHTS RESERVED.</span><a href="mailto:speedacademytf@gmail.com">speedacademytf@gmail.com</a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><div class="footer-brand">SPEED <span>ACADEMY</span><small>AAU TRACK &amp; FIELD</small></div><p>THERE IS NO LIMIT.</p><a href="#top">BACK TO TOP ↑</a></div><div class="container footer-bottom"><span>© <span id="current-year">2026</span> SPEED ACADEMY. ALL RIGHTS RESERVED.</span><span>THERE IS NO LIMIT.</span></div></footer>
 </body>
 </html>
