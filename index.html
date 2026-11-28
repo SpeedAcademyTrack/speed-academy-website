@@ -8,28 +8,29 @@
   <meta property="og:title" content="Speed Academy | There Is No Limit">
   <meta property="og:description" content="Speed development. Track & field fundamentals. Beginner through elite programs.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/speed-academy-stadium-hero.jpg">
+  <meta property="og:image" content="https://speedacad.org/speedacad-github/assets/speedacad-hero.webp">
   <title>Speed Academy | There Is No Limit</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .hero-real-athlete__frame > .hero-sprint-image {
+      object-fit: cover;
+      object-position: 84% center;
+    }
+  </style>
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <main id="main">
-    <section class="hero hero--real-athlete" id="top" aria-label="Speed Academy athlete walks onto track, then points toward Get Started">
+    <section class="hero hero--real-athlete" id="top" aria-label="Speed Academy sprinting">
       <div class="hero-real-athlete__frame">
-        <video class="hero-real-athlete__desktop-video" autoplay muted playsinline preload="metadata" width="1600" height="900" poster="assets/speed-academy-desktop-poster.png" aria-label="Speed Academy athlete animation in full-width stadium, playing once and holding the final pose">
-          <source src="assets/speed-academy-desktop-wide-once.mp4" type="video/mp4">
-        </video>
-        <picture class="hero-real-athlete__mobile-picture">
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/speed-academy-hero-still.webp" type="image/webp">
-          <img class="hero-real-athlete__image" src="assets/speed-academy-real-athlete-slow.gif" alt="Speed Academy athlete in blue uniform walks onto an aqua stadium track, then stops and points toward the Get Started button beneath the hero." width="553" height="462" fetchpriority="high" decoding="async">
-        </picture>
-        
+        <img class="hero-real-athlete__image hero-sprint-image" src="speedacad-github/assets/speedacad-hero.webp"
+             alt="Sprinter carrying a purple relay baton with aqua motion trails behind him."
+             width="1672" height="941" fetchpriority="high" decoding="async">
       </div>
     </section>
 
