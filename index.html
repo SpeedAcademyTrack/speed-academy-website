@@ -21,6 +21,45 @@
       object-position: 84% center;
     }
 
+    .hero .hero-no-limit {
+      position: absolute;
+      z-index: 1;
+      top: 45%;
+      left: 5.4%;
+      transform: translateY(-50%);
+      margin: 0;
+      color: #f7fbff;
+      font-family: var(--heading, "Arial Narrow", sans-serif);
+      font-size: clamp(46px, 8.7vw, 160px);
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: -.025em;
+      line-height: .85;
+      text-shadow: 0 4px 18px rgba(2, 9, 16, .65);
+    }
+
+    .hero .hero-no-limit span {
+      display: block;
+      color: #61e8f5;
+    }
+
+    @media (max-width: 700px) {
+      .hero-real-athlete__frame:has(.hero-no-limit)::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        pointer-events: none;
+        background: linear-gradient(0deg, rgba(2, 9, 16, .9), transparent 57%);
+      }
+
+      .hero .hero-no-limit {
+        top: auto;
+        bottom: 8%;
+        transform: none;
+        font-size: clamp(40px, 9.5vw, 66px);
+      }
+    }
+
     .sa-highlights.sa-overview {
       background: #061521;
       border: 0;
@@ -111,6 +150,7 @@
         <img class="hero-real-athlete__image hero-sprint-image" src="speedacad-github/assets/speedacad-hero.webp"
              alt="Sprinter carrying a purple relay baton with aqua motion trails behind him."
              width="1672" height="941" fetchpriority="high" decoding="async">
+        <h1 class="hero-no-limit">THERE IS <span>NO LIMIT.</span></h1>
       </div>
     </section>
 
