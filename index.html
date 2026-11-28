@@ -20,6 +20,86 @@
       object-fit: cover;
       object-position: 84% center;
     }
+
+    .sa-highlights.sa-overview {
+      background: #061521;
+      border: 0;
+      padding: clamp(28px, 4vw, 56px) 0 clamp(24px, 3vw, 42px);
+    }
+
+    .sa-overview__content {
+      max-width: 960px;
+    }
+
+    .sa-overview__stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0;
+      text-align: center;
+    }
+
+    .sa-overview__stats > div {
+      padding: 4px 8px;
+    }
+
+    .sa-overview__stats > div + div {
+      border-inline-start: 1px solid #1c4050;
+    }
+
+    .sa-overview__stats dt,
+    .sa-overview__news span {
+      color: #b6d1dc;
+      font-size: clamp(.6875rem, 1.3vw, .875rem);
+      font-weight: 800;
+      letter-spacing: .09em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .sa-overview__stats dd {
+      margin: 4px 0 0;
+      color: #63d9e6;
+      font: 900 clamp(2.25rem, 6.2vw, 4.75rem)/.95 var(--heading);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .sa-overview__stats dd span {
+      font-size: .55em;
+    }
+
+    .sa-overview__note {
+      margin: 14px 0 0;
+      color: #b6d1dc;
+      font-size: .8125rem;
+      text-align: center;
+    }
+
+    .sa-overview__recognition {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px clamp(20px, 5vw, 56px);
+      margin-top: clamp(18px, 3vw, 30px);
+      padding-top: clamp(16px, 2.5vw, 26px);
+      border-top: 1px solid #1c4050;
+    }
+
+    .sa-overview__news {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sa-overview__news img {
+      width: clamp(34px, 4vw, 48px);
+      height: auto;
+    }
+
+    .sa-overview__ema {
+      width: clamp(115px, 19vw, 178px);
+      height: auto;
+    }
   </style>
   <script src="script.js" defer></script>
 </head>
@@ -49,13 +129,21 @@
     </section>
 
 
-    <section class="sa-highlights" aria-label="Speed Academy achievements and recognition">
-      <div class="container">
-        <img class="sa-highlights__graphic" src="assets/recognition/academy-highlights-hd.png" width="1365" height="768" loading="lazy" decoding="async" alt="Speed Academy program facts: 25+ college commits; athlete ages 8–18; one-hour training session highlight; featured on News 6 Orlando; Step Up For Students EMA Marketplace Provider">
-        <div class="sa-highlights__mobile">
-          <div><small>COLLEGE COMMITS</small><strong>25+</strong></div><div><small>ATHLETE AGES</small><strong>8–18</strong></div>
-          <div class="sa-highlights__note">SESSION LENGTH: <b>1 hr</b> <span>Featured program highlight. Track Team practices below run 90 minutes.</span></div>
-          <div class="sa-highlights__logos"><figure><img src="assets/recognition/news6-orlando.png" width="122" height="124" alt="News 6 Orlando" loading="lazy"><figcaption>FEATURED ON NEWS 6 ORLANDO</figcaption></figure><img src="assets/recognition/step-up-ema.png" width="381" height="126" alt="Step Up For Students / EMA Marketplace Provider" loading="lazy"></div>
+    <section class="sa-highlights sa-overview" aria-label="Speed Academy achievements and recognition">
+      <div class="container sa-overview__content">
+        <dl class="sa-overview__stats">
+          <div><dt>College commits</dt><dd>25+</dd></div>
+          <div><dt>Athlete ages</dt><dd>8–18</dd></div>
+          <div><dt>Session highlight</dt><dd>1 <span>hr</span></dd></div>
+        </dl>
+        <p class="sa-overview__note">Track Team practices run 90 minutes.</p>
+        <div class="sa-overview__recognition">
+          <div class="sa-overview__news">
+            <img src="assets/recognition/news6-orlando.png" width="122" height="124" alt="" loading="lazy" decoding="async">
+            <span>Featured on<br>News 6 Orlando</span>
+          </div>
+          <img class="sa-overview__ema" src="assets/recognition/step-up-ema.png" width="381" height="126"
+               alt="Step Up For Students EMA Marketplace Provider" loading="lazy" decoding="async">
         </div>
       </div>
     </section>
