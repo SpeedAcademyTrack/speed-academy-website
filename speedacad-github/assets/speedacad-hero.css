@@ -1,0 +1,77 @@
+.speedacad-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(440px, 52vw, 760px);
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: clamp(24px, 7vw, 112px);
+  background: #061420;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.speedacad-hero__image,
+.speedacad-hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.speedacad-hero__image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 75% 50%;
+}
+
+.speedacad-hero::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(4, 14, 23, .92), rgba(4, 14, 23, .50) 38%, transparent 68%);
+}
+
+.speedacad-hero__content {
+  max-width: 29rem;
+}
+
+.speedacad-hero__label {
+  margin: 0 0 .75rem;
+  color: #63f4ff;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.speedacad-hero__title {
+  margin: 0;
+  font-size: clamp(3rem, 6.5vw, 6.25rem);
+  font-weight: 900;
+  line-height: .9;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+}
+
+.speedacad-hero__tagline {
+  margin: 1rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+}
+
+@media (max-width: 640px) {
+  .speedacad-hero {
+    align-items: end;
+    min-height: 32rem;
+    min-height: clamp(28rem, 78svh, 38rem);
+    padding: 1.5rem;
+  }
+
+  .speedacad-hero__image {
+    object-position: 84% 50%;
+  }
+
+  .speedacad-hero::before {
+    background: linear-gradient(0deg, #061420 3%, rgba(6, 20, 32, .76) 25%, transparent 62%);
+  }
+}
